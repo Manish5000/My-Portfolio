@@ -134,6 +134,20 @@
 
 /* --- Hero --------------------------------------------------------------- */
 
+.hero-title {
+  font-weight: 640;
+  font-stretch: 98%;
+  letter-spacing: -0.028em;
+}
+.hero-title em {
+  font-style: normal;
+  padding-right: 0.06em; /* the tight spacing would clip the full stop */
+  background: linear-gradient(95deg, #8fbcff, #b9a0ff);
+  background-clip: text;
+  color: transparent;
+}
+[data-theme='light'] .hero-title em { background-image: linear-gradient(95deg, #2563eb, #7a3df0); }
+
 .line-mask {
   display: block;
   overflow: hidden;

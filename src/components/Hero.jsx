@@ -1,15 +1,20 @@
 import { profile } from '../data/portfolio'
 
-const HEADLINE = ['Mobile apps,', 'built end to end.']
+const HEADLINE = [
+  ['Mobile apps,'],
+  ['built ', 'end to end.'], // the second part is highlighted
+]
 
 export default function Hero() {
   return (
     <section id="home" className="relative z-10 flex min-h-svh flex-col">
       <div className="shell flex flex-1 flex-col justify-between gap-10 pt-28 pb-6 md:pt-32 md:pb-10">
-        <h1 className="hero-title text-[clamp(2.4rem,5.8vw,6.25rem)] leading-[1.02] font-bold text-white in-data-[theme=light]:text-midnight">
-          {HEADLINE.map((line, i) => (
-            <span key={line} className="line-mask">
-              <span style={{ '--i': i }}>{line} </span>
+        <h1 className="hero-title text-[clamp(2.75rem,7vw,7.75rem)] leading-[0.98] text-white in-data-[theme=light]:text-midnight">
+          {HEADLINE.map(([text, highlight], i) => (
+            <span key={text} className="line-mask">
+              <span style={{ '--i': i }}>
+                {text}{highlight && <em>{highlight}</em>}{' '}
+              </span>
             </span>
           ))}
         </h1>

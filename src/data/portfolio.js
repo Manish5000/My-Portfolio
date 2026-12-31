@@ -109,7 +109,7 @@ export const experience = [
   },
   {
     period: 'Feb 2024 to now',
-    role: 'Flutter Developer',
+    role: 'Senior Flutter Developer',
     place: 'JPLoft Solutions',
     points: [
       'Deliver projects for US-based clients independently, from development through release on Google Play and the App Store.',

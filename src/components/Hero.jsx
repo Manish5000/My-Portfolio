@@ -36,7 +36,7 @@ export default function Hero() {
                 </svg>
               </a>
               <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-outline">Resume</a>
-              <a href={`mailto:${profile.email}`} className="btn btn-outline">Email me</a>
+              <a href={`mailto:${profile.email}`} className="btn btn-outline">Email</a>
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-(--card-line) px-5 py-3 text-base sm:px-6 sm:py-4 md:px-8">

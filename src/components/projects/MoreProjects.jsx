@@ -2,6 +2,7 @@ import { projects } from '../../data/portfolio'
 import { useInView } from '../../hooks/useInView'
 import { AnimalLogPhone } from './AnimalLog'
 import { JuyoPhone } from './Juyo'
+import ProjectLinks from './ProjectLinks'
 import { SharkBetsPhone } from './SharkBets'
 import { TutorBitsPhones } from './TutorBits'
 
@@ -14,7 +15,7 @@ const CARDS = [
 
 function Card({ project, Phones, colors, wide }) {
   const [ref, inView] = useInView({ once: false, rootMargin: '0px 0px -15% 0px' })
-  const { title, summary, built, tech, links = [] } = project
+  const { title, summary, built, tech } = project
 
   return (
     <li ref={ref} className={`project-card stage ${inView ? 'is-visible' : ''} ${colors} ${wide ? 'xl:col-span-7' : 'xl:col-span-5'}`}>
@@ -23,13 +24,7 @@ function Card({ project, Phones, colors, wide }) {
         <p className="mt-4 text-lg leading-snug">{summary}</p>
         {built.map((paragraph) => <p key={paragraph} className="mt-3 text-base leading-normal opacity-90">{paragraph}</p>)}
         <p className="mt-4 text-base leading-snug font-semibold">{tech.join(', ')}</p>
-        {links.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-5">
-            {links.map(({ label, href }) => (
-              <li key={href}><a href={href} target="_blank" rel="noreferrer" className="link">{label}</a></li>
-            ))}
-          </ul>
-        )}
+        <ProjectLinks project={project} className="mt-5" />
       </div>
       <div className="project-card-phones"><Phones /></div>
     </li>

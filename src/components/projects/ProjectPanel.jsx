@@ -1,9 +1,10 @@
 import { useInView } from '../../hooks/useInView'
+import ProjectLinks from './ProjectLinks'
 
 /** One full-height project. Panels stack: each slides up over the one before. */
 export default function ProjectPanel({ project, colors, art, phones, flip = false, children }) {
   const [ref, inView] = useInView({ once: false, rootMargin: '0px 0px -25% 0px' })
-  const { title, summary, built, tech, links = [] } = project
+  const { title, summary, built, tech } = project
 
   return (
     <article ref={ref} className={`panel stage ${inView ? 'is-visible' : ''}`}>
@@ -17,15 +18,7 @@ export default function ProjectPanel({ project, colors, art, phones, flip = fals
               <p key={paragraph} className="mt-4 max-w-[36rem] opacity-90">{paragraph}</p>
             ))}
             <p className="mt-5 max-w-[36rem] text-base font-semibold">{tech.join(', ')}</p>
-            {links.length > 0 && (
-              <ul className="mt-5 flex flex-wrap gap-6">
-                {links.map(({ label, href }) => (
-                  <li key={href}>
-                    <a href={href} target="_blank" rel="noreferrer" className="link">{label}</a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ProjectLinks project={project} className="mt-5" />
             {children}
           </div>
           <div className={`panel-phones flex justify-center lg:col-span-5 ${flip ? 'lg:order-1 lg:col-span-6' : ''}`}>

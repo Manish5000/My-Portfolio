@@ -19,8 +19,8 @@ export const navigation = [
 ]
 
 // The first three get full panels, the rest sit under "More projects".
-// `links` is optional: add [{ label: 'App Store', href: 'https://…' }] to any
-// project and the links appear under its tech list.
+// `links` is optional and appears under the tech list. Leave out `href` for a
+// plain label such as 'iOS coming soon'.
 export const projects = {
   carava: {
     title: 'Carava',
@@ -30,6 +30,10 @@ export const projects = {
       'Identity checks cover Aadhaar through DigiLocker, face verification and driving licences. Razorpay handles bookings, deposits and penalties.',
     ],
     tech: ['Flutter', 'Google Maps', 'Background location', 'Socket.IO', 'Firebase', 'DigiLocker', 'Razorpay'],
+    links: [
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.carava.app' },
+      { label: 'iOS coming soon' },
+    ],
   },
   jugglingClub: {
     title: 'Juggling Club',
@@ -39,6 +43,9 @@ export const projects = {
       'Players design their own card, join clubs and teams, keep streaks, climb a leaderboard and get messages from a virtual coach. Parents can link by QR code to approve younger players.',
     ],
     tech: ['Flutter', 'GetX', 'Method Channels', 'CameraX', 'AVFoundation', 'Dio', 'Firebase'],
+    links: [
+      { label: 'In development' },
+    ],
   },
   riders: {
     title: 'Riders To The Rescue',
@@ -48,6 +55,10 @@ export const projects = {
       'Groups, friends and ride planning, plus an SOS and “Ask for Help” that alerts the group mid-ride. If the motion sensors detect an accident, the app sounds an alarm, then notifies the group and the rider’s saved emergency contacts by itself.',
     ],
     tech: ['Flutter', 'Motion sensors', 'Push notifications'],
+    links: [
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.rider.rescue' },
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/rider-rescue-network/id6744728720' },
+    ],
   },
   tutorBits: {
     title: 'Tutor Bits',
@@ -60,6 +71,10 @@ export const projects = {
     summary: 'An Instagram-style video feed that stays smooth with several videos playing at once.',
     built: ['The feed itself, tuned to handle multiple video streams simultaneously, and account sign-in through Google and Apple.'],
     tech: ['Flutter', 'Video player', 'Google Sign-In', 'Sign in with Apple'],
+    links: [
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.sharkbets' },
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/shark-bets-betting-picks/id6736771637' },
+    ],
   },
   juyo: {
     title: 'Juyo',

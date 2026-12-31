@@ -118,6 +118,20 @@
   &:active { transform: scale(0.96); }
 }
 
+.store-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.15rem 1.15rem 0;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
+}
+@media (hover: hover) {
+  .store-link:hover { background: #fff; border-color: #fff; color: #15203a; }
+}
+
 /* --- Hero --------------------------------------------------------------- */
 
 .line-mask {
@@ -204,6 +218,15 @@
     opacity: calc(var(--covered, 0) * 0.55);
     pointer-events: none;
   }
+}
+
+/* Short laptop screens: tighten the text so a pinned panel still fits. */
+@media (min-width: 64rem) and (max-height: 54rem) {
+  .panel-text { font-size: 1rem; }
+  .panel-text h3 { font-size: min(6vw, 8svh); }
+  .panel-text > p { margin-top: 0.75rem; }
+  .panel-text > h3 + p { margin-top: 1rem; font-size: 1.25rem; }
+  .panel-text > ul { margin-top: 0.9rem; }
 }
 
 /* The smaller cards under "More projects". */

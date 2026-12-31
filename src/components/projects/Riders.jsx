@@ -100,8 +100,8 @@ export default function Riders() {
         </svg>
       }
     >
-      <div ref={ref} className="mt-7 max-w-[40rem]">
-        <div className="relative h-28 [@media(max-height:840px)]:lg:h-20">
+      <div ref={ref} className="mt-7 max-w-[40rem] [@media(max-height:864px)]:lg:mt-4">
+        <div className="relative h-28 [@media(max-height:864px)]:lg:h-16">
           <svg viewBox="0 0 1200 220" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden="true">
             <path d="M0 50H1200" className="stroke-white/50" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
             <Trace className="stroke-white/25" />
@@ -122,7 +122,7 @@ export default function Riders() {
             className="scrubber"
           />
         </div>
-        <button type="button" onClick={play} className="link mt-4">Replay the accident</button>
+        <button type="button" onClick={play} className="link mt-4 [@media(max-height:864px)]:lg:mt-2">Replay the accident</button>
         <span className="ml-4 text-base opacity-85">or drag along the trace</span>
       </div>
     </ProjectPanel>

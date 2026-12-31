@@ -1,134 +1,247 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@500;700;800&display=swap');
-
 @import "tailwindcss";
 
-@theme {
-  --color-luxury-obsidian: #08070b;
-  --color-luxury-darker: #0d0c12;
-  --color-luxury-card: rgba(20, 18, 30, 0.4);
-  --color-luxury-card-hover: rgba(28, 25, 42, 0.6);
-  --color-luxury-gold: #d4af37;
-  --color-luxury-copper: #c87a53;
-  --color-luxury-purple: #8b5cf6;
-  --color-luxury-violet: #a78bfa;
-  --color-luxury-cyan: #06b6d4;
-  --color-luxury-rose: #f43f5e;
-  --color-luxury-text-muted: #94a3b8;
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('./assets/fonts/anek-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
 
-  --font-sans: 'Inter', sans-serif;
-  --font-display: 'Syne', sans-serif;
+/* Limewash, Jodhpur blue and marigold. Marigold is only ever a signal: status,
+   selection, or the thing in an illustration you should be looking at. */
+:root {
+  color-scheme: light;
+  --paper: #f3f5f6;
+  --raised: #ffffff;
+  --ink: #15203a;
+  --muted: #55607a;
+  --line: #cfd6df;
+  --link: #2a549f;
+  --wall: #2a549f;
+  --wall-trim: #dfe8f6;
+  --night: #15203a;
+}
 
-  --animate-gradient-x: gradient-x 15s ease infinite;
-  --animate-gradient-y: gradient-y 15s ease infinite;
-  --animate-pulse-slow: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-spin-slow: spin 12s linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #101728;
+  --raised: #1a2338;
+  --ink: #e8edf6;
+  --muted: #9dabc4;
+  --line: #2d3952;
+  --link: #9dbdf5;
+  --wall: #21437f;
+  --wall-trim: #c8d6ee;
+  --night: #0a0f1c;
+}
 
-  @keyframes gradient-x {
-    0%, 100% { background-size: 200% 200%; background-position: left center; }
-    50% { background-size: 200% 200%; background-position: right center; }
+@theme inline {
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --color-wall: var(--wall);
+  --color-trim: var(--wall-trim);
+  --color-night: var(--night);
+  --color-marigold: #f5b52e;
+  --color-midnight: #15203a;
+
+  --font-sans: 'Anek Latin', system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    background: var(--paper);
   }
-  @keyframes gradient-y {
-    0%, 100% { background-size: 200% 200%; background-position: top center; }
-    50% { background-size: 200% 200%; background-position: bottom center; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    font-stretch: 112%;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p, li { text-wrap: pretty; }
+
+  button { cursor: pointer; }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection { background: #f5b52e; color: #15203a; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
   }
 }
 
-@utility glass-panel {
-  backdrop-filter: blur(12px);
-  background-color: rgba(255, 255, 255, 0.015);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 
-@utility glass-panel-light {
-  backdrop-filter: blur(12px);
-  background-color: rgba(0, 0, 0, 0.02);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+@utility title-xl {
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  line-height: 1;
 }
 
-@utility glass-card {
-  backdrop-filter: blur(16px);
-  background-image: linear-gradient(to bottom right, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+@utility title-lg {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.05;
 }
 
-@utility glass-card-light {
-  backdrop-filter: blur(16px);
-  background-image: linear-gradient(to bottom right, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.01));
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* Underline that redraws from the left on hover. */
+@utility link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 0.1em;
+  transition: background-size 0.35s var(--ease-out);
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover { animation: underline-redraw 0.5s var(--ease-out); }
+  }
 }
 
-@utility text-gradient-luxury {
-  background-clip: text;
-  color: transparent;
-  background-image: linear-gradient(to right, var(--color-luxury-violet), var(--color-luxury-purple), var(--color-luxury-rose));
+@keyframes underline-redraw {
+  from { background-size: 0 1px; }
+  to { background-size: 100% 1px; }
 }
 
-@utility text-gradient-gold {
-  background-clip: text;
-  color: transparent;
-  background-image: linear-gradient(to right, #fde047, var(--color-luxury-gold), var(--color-luxury-copper));
-}
-
-@utility text-gradient-cyan {
-  background-clip: text;
-  color: transparent;
-  background-image: linear-gradient(to right, #22d3ee, #2dd4bf, var(--color-luxury-purple));
-}
-
-html {
-  scroll-behavior: smooth;
-  cursor: none; /* Hide default cursor for custom cursor experience */
-}
-
-body {
-  margin: 0;
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: var(--color-luxury-obsidian);
-  color: #f1f5f9;
-  overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #08070b;
-}
-::-webkit-scrollbar-thumb {
-  background: #2e2c38;
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.25rem 1.4rem 0;
   border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #4b485c;
+  font-weight: 550;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s;
+
+  &:active { transform: translateY(1px); }
 }
 
-/* Force custom cursor rules */
-a, button, select, input, textarea, [role="button"] {
-  cursor: none !important;
+/* --- Reveal ------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s var(--ease-out), transform 0.7s var(--ease-out);
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
 }
 
-/* Dynamic background gradients for particles */
-.bg-mesh-glow {
-  background: radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
-              radial-gradient(circle at 80% 70%, rgba(244, 63, 94, 0.12) 0%, transparent 45%);
+/* --- Hero window -------------------------------------------------------- */
+
+.niche-shade { transition: transform 1.2s var(--ease-out); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line { animation: hero-in 0.7s var(--ease-out) both; }
+  @keyframes hero-in {
+    from { opacity: 0; transform: translateY(20px); }
+  }
 }
 
-.bg-mesh-glow-light {
-  background: radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 40%),
-              radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.05) 0%, transparent 45%);
+/* --- Riders: timeline scrubber ------------------------------------------ */
+
+.scrubber {
+  appearance: none;
+  position: absolute;
+  /* Overhang by half a thumb so the playhead lines up with both ends. */
+  inset: 0 -12px;
+  width: calc(100% + 24px);
+  height: 100%;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
 }
+.scrubber::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.scrubber::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 100%;
+  background: linear-gradient(#fff, #fff) center / 2px 100% no-repeat;
+}
+.scrubber::-moz-range-track { height: 100%; background: transparent; }
+.scrubber::-moz-range-thumb {
+  width: 24px;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(#fff, #fff) center / 2px 100% no-repeat;
+}
+.scrubber:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+
+/* --- Carava: route ------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ride-route { stroke-dasharray: 1; animation: draw-route 0.9s var(--ease-out); }
+  @keyframes draw-route { from { stroke-dashoffset: 1; } }
+}
+
+/* --- Shark Bets: feed --------------------------------------------------- */
+
+.reel-fin { animation: swim var(--reel) linear infinite; }
+.reel-wave { animation: drift calc(var(--reel) / 2) linear infinite; }
+.reel-progress { transform-origin: left; animation: play var(--reel) linear infinite; }
+.reel-fin, .reel-wave, .reel-progress { animation-delay: var(--offset); }
+[data-playing='false'] :is(.reel-fin, .reel-wave, .reel-progress) { animation-play-state: paused; }
+
+@keyframes swim {
+  0% { transform: translate(-70px, 6px) rotate(-3deg); }
+  25% { transform: translate(5px, -4px) rotate(3deg); }
+  50% { transform: translate(80px, 6px) rotate(-3deg); }
+  75% { transform: translate(155px, -4px) rotate(3deg); }
+  100% { transform: translate(230px, 6px) rotate(-3deg); }
+}
+@keyframes drift { to { transform: translateX(-80px); } }
+@keyframes play { from { transform: scaleX(0); } }
+
+/* --- Juyo: day chart, Animal Log: detection ------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .day-bar {
+    transform-origin: bottom;
+    transition: transform 0.7s var(--ease-out);
+    transition-delay: calc(var(--i) * 18ms + 150ms);
+  }
+  .reveal:not(.is-visible) .day-bar { transform: scaleY(0); }
+
+  .detect-frame {
+    transform-origin: center;
+    transform-box: fill-box;
+    transition: transform 0.7s var(--ease-out) 0.35s;
+  }
+  .reveal:not(.is-visible) .detect-frame { transform: scale(1.3); }
+}
+
+/* --- Forms -------------------------------------------------------------- */
+
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 0;
+  padding: 0.6rem 0;
+  color: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field:hover { border-color: #fff; }
+.field:focus { outline: none; border-color: #f5b52e; box-shadow: 0 1px 0 #f5b52e; }

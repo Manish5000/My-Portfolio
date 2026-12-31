@@ -1,16 +1,19 @@
-# React + Vite
+# Manish Parihar, portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Single-page portfolio built with React, Vite and Tailwind CSS 4.
 
-Currently, two official plugins are available:
+```sh
+npm install
+npm run dev      # local development
+npm run lint
+npm run build    # output in dist/
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Editing
 
-## React Compiler
+- **Copy, projects, roles and links:** `src/data/portfolio.js`. Keep it in step with `public/resume.pdf`.
+- **Project links:** add `links: [{ label: 'App Store', href: 'https://…' }]` to a project and they appear on the page.
+- **Colours and type:** the variables at the top of `src/index.css`.
+- **Social preview:** `public/og.png`. Its absolute URL comes from Vercel's production domain at build time, or from `SITE_URL` elsewhere.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The typeface is Anek Latin by Ek Type, used under the SIL Open Font License (`src/assets/fonts/OFL.txt`).

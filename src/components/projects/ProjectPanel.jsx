@@ -6,7 +6,7 @@ export default function ProjectPanel({ project, colors, art, phones, flip = fals
   const { title, summary, built, tech, links = [] } = project
 
   return (
-    <article ref={ref} className={`panel ${inView ? 'is-visible' : ''}`}>
+    <article ref={ref} className={`panel stage ${inView ? 'is-visible' : ''}`}>
       <div className={`panel-inner ${colors}`}>
         <div aria-hidden="true" className="absolute inset-0 overflow-hidden">{art}</div>
         <div className="shell relative grid items-center gap-x-12 gap-y-12 lg:grid-cols-12">

@@ -1,11 +1,9 @@
 import { useRef } from 'react'
 import { useScrollFrame } from '../../hooks/useScrollFrame'
-import AnimalLog from './AnimalLog'
 import Carava from './Carava'
-import Juyo from './Juyo'
+import JugglingClub from './JugglingClub'
+import MoreProjects from './MoreProjects'
 import Riders from './Riders'
-import SharkBets from './SharkBets'
-import TutorBits from './TutorBits'
 
 export default function Projects() {
   const stack = useRef(null)
@@ -34,19 +32,17 @@ export default function Projects() {
   return (
     <section id="projects" className="relative z-10 bg-paper">
       <div className="shell flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pt-28 pb-16 md:pt-40 md:pb-24">
-        <h2 className="title-xl max-w-[11em]">Six apps, and how they work</h2>
+        <h2 className="title-xl max-w-[11em]">Three apps, and how they work</h2>
         <p className="max-w-[24rem] text-muted">
           I drew these screens to explain each app, so they aren’t screenshots. Several respond when you tap.
         </p>
       </div>
       <div ref={stack} onFocus={revealFocused}>
         <Carava />
+        <JugglingClub />
         <Riders />
-        <TutorBits />
-        <SharkBets />
-        <Juyo />
-        <AnimalLog />
       </div>
+      <MoreProjects />
     </section>
   )
 }

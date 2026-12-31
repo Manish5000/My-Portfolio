@@ -1,5 +1,6 @@
-// All site copy that describes Manish's work lives here. Every claim is taken
-// from public/resume.pdf, so update the two together.
+// All site copy that describes Manish's work lives here. Claims come from
+// public/resume.pdf, so update the two together. Juggling Club is the exception:
+// it isn't in the résumé yet, and its copy comes from the app's own code.
 
 export const profile = {
   name: 'Manish Parihar',
@@ -17,6 +18,7 @@ export const navigation = [
   { id: 'contact', label: 'Contact' },
 ]
 
+// The first three get full panels, the rest sit under "More projects".
 // `links` is optional: add [{ label: 'App Store', href: 'https://…' }] to any
 // project and the links appear under its tech list.
 export const projects = {
@@ -28,6 +30,15 @@ export const projects = {
       'Identity checks cover Aadhaar through DigiLocker, face verification and driving licences. Razorpay handles bookings, deposits and penalties.',
     ],
     tech: ['Flutter', 'Google Maps', 'Background location', 'Socket.IO', 'Firebase', 'DigiLocker', 'Razorpay'],
+  },
+  jugglingClub: {
+    title: 'Juggling Club',
+    summary: 'A training app for ball juggling. Players film a skill, send it for review and work along a journey of harder ones.',
+    built: [
+      'SkillVision, the app’s video review, needs footage at 60 FPS. So I built the camera natively, with CameraX in Kotlin and AVFoundation in Swift, and open it from Flutter over a Method Channel.',
+      'Players design their own card, join clubs and teams, keep streaks, climb a leaderboard and get messages from a virtual coach. Parents can link by QR code to approve younger players.',
+    ],
+    tech: ['Flutter', 'GetX', 'Method Channels', 'CameraX', 'AVFoundation', 'Dio', 'Firebase'],
   },
   riders: {
     title: 'Riders To The Rescue',

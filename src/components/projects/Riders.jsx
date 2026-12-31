@@ -31,7 +31,7 @@ function Trace({ className }) {
 function RidersPhone({ position }) {
   const crashed = position >= IMPACT
   return (
-    <Phone className="phone-tilt-right" screen="bg-[#16204a] text-white">
+    <Phone className="phone-tilt-left" screen="bg-[#16204a] text-white">
       <svg viewBox="0 0 280 600" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden="true">
         <path d="M-20 90 300 40M-20 260l320-70M-20 470l320-40M40-20l60 640M250-20l-30 640" stroke="#263469" strokeWidth="10" />
         <path d={ROAD} fill="none" stroke="#3a4f9c" strokeWidth="26" />
@@ -90,12 +90,11 @@ export default function Riders() {
 
   return (
     <ProjectPanel
-      flip
       project={projects.riders}
       colors="bg-[#0d1433] text-white"
       phones={<RidersPhone position={position} />}
       art={
-        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" className="size-full -scale-x-100">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" className="size-full">
           <path d="M900 900C930 620 1240 560 1190 360S980 160 1040-20" fill="none" stroke="#182150" strokeWidth="250" />
           <path d="M900 900C930 620 1240 560 1190 360S980 160 1040-20" fill="none" stroke="#ffb52e" strokeWidth="8" strokeDasharray="60 50" className="road-dash" />
         </svg>

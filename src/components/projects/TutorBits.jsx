@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import { projects } from '../../data/portfolio'
 import Phone from '../Phone'
-import ProjectPanel from './ProjectPanel'
 
 const SLOTS = ['09:00', '10:00', '11:30', '14:00', '16:00', '17:30']
 
@@ -31,7 +29,7 @@ function Call({ main, inset, label }) {
   )
 }
 
-function TutorPhones() {
+export function TutorBitsPhones() {
   const [booked, setBooked] = useState('11:30')
   const [inClass, setInClass] = useState(false)
 
@@ -87,24 +85,5 @@ function TutorPhones() {
         )}
       </Phone>
     </div>
-  )
-}
-
-export default function TutorBits() {
-  return (
-    <ProjectPanel
-      project={projects.tutorBits}
-      colors="bg-[#2456c4] text-white"
-      phones={<TutorPhones />}
-      art={
-        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" className="size-full" fill="none" stroke="#3266d8" strokeWidth="70">
-          <circle cx="1080" cy="450" r="250" />
-          <circle cx="1080" cy="450" r="430" />
-          <circle cx="1080" cy="450" r="610" />
-        </svg>
-      }
-    >
-      <p className="mt-6 text-base">Book a slot in one app and it lands in the other. Then join the class.</p>
-    </ProjectPanel>
   )
 }

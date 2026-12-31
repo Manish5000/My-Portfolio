@@ -1,12 +1,12 @@
 import { profile } from '../data/portfolio'
 
-const HEADLINE = ['Flutter apps that', 'reach past Flutter.']
+const HEADLINE = ['Mobile apps,', 'built end to end.']
 
 export default function Hero() {
   return (
     <section id="home" className="relative z-10 flex min-h-svh flex-col">
       <div className="shell flex flex-1 flex-col justify-between gap-10 pt-28 pb-6 md:pt-32 md:pb-10">
-        <h1 className="hero-title text-[clamp(2.6rem,7.2vw,7.5rem)] leading-[0.95] font-bold text-white in-data-[theme=light]:text-midnight">
+        <h1 className="hero-title text-[clamp(2.4rem,5.8vw,6.25rem)] leading-[1.02] font-bold text-white in-data-[theme=light]:text-midnight">
           {HEADLINE.map((line, i) => (
             <span key={line} className="line-mask">
               <span style={{ '--i': i }}>{line} </span>

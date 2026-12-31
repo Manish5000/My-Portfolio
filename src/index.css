@@ -280,7 +280,7 @@
 .project-card-phones { flex: none; margin-inline: auto; perspective: 1400px; }
 .project-card .phone-pair { font-size: min(2.2vw, 0.64rem); }
 @media (min-width: 40rem) {
-  .project-card { flex-wrap: nowrap; }
+  .project-card { flex-wrap: nowrap; justify-content: space-between; }
   .project-card-phones { margin-inline: 0; }
   .project-card .phone { font-size: 0.78rem; }
   .project-card .phone-pair { font-size: 0.64rem; }
@@ -313,33 +313,6 @@
   transition: opacity 0.3s, transform 0.45s var(--ease-out);
 }
 .alert-row.is-on { opacity: 1; transform: none; }
-
-.scrubber {
-  appearance: none;
-  position: absolute;
-  /* Overhang by half a thumb so the playhead lines up with both ends. */
-  inset: 0 -12px;
-  width: calc(100% + 24px);
-  height: 100%;
-  background: transparent;
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-.scrubber::-webkit-slider-runnable-track { height: 100%; background: transparent; }
-.scrubber::-webkit-slider-thumb {
-  appearance: none;
-  width: 24px;
-  height: 100%;
-  background: linear-gradient(#fff, #fff) center / 2px 100% no-repeat;
-}
-.scrubber::-moz-range-track { height: 100%; background: transparent; }
-.scrubber::-moz-range-thumb {
-  width: 24px;
-  height: 100%;
-  border: 0;
-  border-radius: 0;
-  background: linear-gradient(#fff, #fff) center / 2px 100% no-repeat;
-}
 
 /* Carava */
 .route-car { offset-distance: 55%; offset-rotate: auto; }

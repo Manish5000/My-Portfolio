@@ -1,9 +1,9 @@
 import { useRef } from 'react'
 import { useScrollFrame } from '../../hooks/useScrollFrame'
 import Carava from './Carava'
+import Coshot from './Coshot'
 import JugglingClub from './JugglingClub'
 import MoreProjects from './MoreProjects'
-import Riders from './Riders'
 
 export default function Projects() {
   const stack = useRef(null)
@@ -40,7 +40,7 @@ export default function Projects() {
       <div ref={stack} onFocus={revealFocused}>
         <Carava />
         <JugglingClub />
-        <Riders />
+        <Coshot />
       </div>
       <MoreProjects />
     </section>

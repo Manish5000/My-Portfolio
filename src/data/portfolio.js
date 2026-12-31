@@ -46,6 +46,19 @@ export const projects = {
       { label: 'In development' },
     ],
   },
+  coshot: {
+    title: 'Coshot',
+    summary: 'A marketplace for creative work. Creators find brand campaigns, brands find creators, and both can book a studio.',
+    built: [
+      'One app with a separate home for each side: creators apply to campaigns, brands publish them and review applicants, and studios list their space and manage bookings.',
+      'Chat runs on ZEGOCLOUD and payments on Razorpay. Creators can connect Instagram to show their profile, and studios can follow their earnings.',
+    ],
+    tech: ['Flutter', 'GetX', 'Dio', 'ZEGOCLOUD', 'Razorpay', 'Google Places'],
+    links: [
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.coshot' },
+      { label: 'App Store', href: 'https://apps.apple.com/in/app/coshot/id6760906845' },
+    ],
+  },
   riders: {
     title: 'Riders To The Rescue',
     summary: 'A motorcycle app for solo and group riders that can call for help when the rider can’t.',

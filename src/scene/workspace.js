@@ -324,9 +324,10 @@ export function createWorkspace(canvas, { theme, still = false }) {
     rig.add(group)
     const side = Math.sign(home.x)
     const dock = new Vector3(side * 1.4, home.y * 0.62, -0.13)
-    const { on } = connect(home.clone().setZ(home.z - 0.14), dock, color, i * 0.37, i % 2 ? 1 : -1)
-    return { group, material, home, on, glow: 0, turnOn: 0.12 + i * 0.12 }
+    const { mesh: link, on } = connect(home.clone().setZ(home.z - 0.14), dock, color, i * 0.37, i % 2 ? 1 : -1)
+    return { group, link, material, home, on, glow: 0, turnOn: 0.12 + i * 0.12 }
   })
+  const outermost = tiles.reduce((a, b) => (b.home.x < a.home.x ? b : a))
   const cable = connect(new Vector3(-1.95, -1.3, -3.1), new Vector3(-1.4, -0.9, -0.13), '#ffb52e', 0.1, 1)
 
   rig.add(phone, editor)
@@ -391,6 +392,8 @@ export function createWorkspace(canvas, { theme, still = false }) {
     editor.rotation.set(-0.02, 0.3, 0)
     editor.visible = contact < 0.5
     cable.mesh.visible = contact < 0.5 && portrait < 0.5
+    // The outermost tile would be cut off by the edge of the contact card.
+    outermost.group.visible = outermost.link.visible = contact < 0.5
 
     camera.position.set(0, 0.7, halfHeight / Math.tan((camera.fov * Math.PI) / 360))
     camera.lookAt(0, 0, 0)

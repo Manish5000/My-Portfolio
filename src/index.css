@@ -376,18 +376,29 @@
 
 /* --- Forms -------------------------------------------------------------- */
 
-.field {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid rgb(255 255 255 / 0.55);
-  border-radius: 0;
-  padding: 0.6rem 0;
-  color: #fff;
-  transition: border-color 0.2s, box-shadow 0.2s;
+.field-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+  font-weight: 500;
 }
-.field:hover { border-color: #fff; }
-.field:focus { outline: none; border-color: #ffb52e; box-shadow: 0 1px 0 #ffb52e; }
+.field {
+  display: block;
+  width: 100%;
+  background: rgb(255 255 255 / 0.07);
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem 0.65rem;
+  color: #fff;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.field:hover { border-color: rgb(255 255 255 / 0.7); }
+.field:focus {
+  outline: none;
+  background: rgb(255 255 255 / 0.1);
+  border-color: #ffb52e;
+  box-shadow: 0 0 0 1px #ffb52e;
+}
 
 /* --- Motion --------------------------------------------------------------
    Everything that moves lives here, so reduced motion gets a finished, still

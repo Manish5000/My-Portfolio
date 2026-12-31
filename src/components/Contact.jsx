@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data/portfolio'
+import Reveal from './Reveal'
 
 function CopyEmail() {
   const [status, setStatus] = useState('idle')
@@ -50,7 +51,7 @@ function MessageForm() {
         <textarea id="message" name="message" rows={4} required className="field resize-y" />
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <button type="submit" className="btn bg-white text-midnight hover:bg-marigold">
+        <button type="submit" className="btn bg-marigold text-midnight hover:bg-white">
           Write the email
         </button>
         <p className="text-base">Opens a draft in your email app.</p>
@@ -61,27 +62,33 @@ function MessageForm() {
 
 export default function Contact() {
   return (
-    <section id="contact" className="bg-wall pt-20 pb-20 text-white md:pt-32 md:pb-28">
-      <div className="shell grid gap-x-16 gap-y-16 md:grid-cols-12">
-        <div className="md:col-span-7">
-          <h2 className="title-xl">Have an app that needs building?</h2>
-          <p className="mt-6 max-w-[32rem] text-xl leading-normal">
-            Tell me what it has to do, and which part worries you most. Email is the best way to
-            reach me.
-          </p>
-          <p className="mt-10">
-            <a href={`mailto:${profile.email}`} className="link text-[clamp(1.25rem,2.6vw,2rem)] font-semibold tracking-tight">
-              {profile.email}
-            </a>
-          </p>
-          <div className="mt-5 flex flex-wrap gap-x-7 gap-y-3">
-            <CopyEmail />
-            <a href={profile.phone.href} className="link">{profile.phone.label}</a>
+    <section id="contact" className="relative z-10 flex min-h-svh flex-col justify-between gap-16 pt-32 pb-8 md:pt-40 md:pb-12">
+      <div className="shell">
+        <h2 className="max-w-[9em] text-[clamp(2.6rem,7.2vw,7.5rem)] leading-[0.95] font-bold text-white in-data-[theme=light]:text-midnight">
+          Have an app that needs building?
+        </h2>
+      </div>
+      <div className="shell">
+        <Reveal className="grid gap-x-6 gap-y-12 lg:gap-x-16 rounded-2xl bg-night p-6 text-white md:grid-cols-12 md:p-12">
+          <div className="flex flex-col justify-between gap-10 md:col-span-6">
+            <p className="max-w-[28rem] text-xl leading-normal md:text-2xl md:leading-normal">
+              Tell me what it has to do, and which part worries you most. Email is the best way to
+              reach me.
+            </p>
+            <div>
+              <a href={`mailto:${profile.email}`} className="link text-[clamp(1.15rem,2.1vw,1.75rem)] font-semibold tracking-tight">
+                {profile.email}
+              </a>
+              <div className="mt-5 flex flex-wrap gap-x-7 gap-y-3">
+                <CopyEmail />
+                <a href={profile.phone.href} className="link">{profile.phone.label}</a>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="md:col-span-5">
-          <MessageForm />
-        </div>
+          <div className="md:col-span-6">
+            <MessageForm />
+          </div>
+        </Reveal>
       </div>
     </section>
   )

@@ -25,4 +25,6 @@ function absoluteSocialTags() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), absoluteSocialTags()],
+  // three.js loads on its own, after the page is already usable.
+  build: { chunkSizeWarningLimit: 600 },
 })

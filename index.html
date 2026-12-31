@@ -6,9 +6,9 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <title>Manish Parihar | Flutter developer for iOS and Android</title>
-    <meta name="description" content="Manish Parihar is a Flutter developer from Jodhpur, India, with 4 years of experience building iOS and Android apps with real-time features, background location and native integrations." />
+    <meta name="description" content="Manish Parihar is a Flutter developer with 4 years of experience building iOS and Android apps with real-time features, background location and native integrations." />
     <meta name="author" content="Manish Parihar" />
-    <meta name="theme-color" content="#2a549f" />
+    <meta name="theme-color" content="#0d1433" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Manish Parihar, Flutter developer" />
@@ -21,7 +21,7 @@
       (function () {
         var saved = null;
         try { saved = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
-        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        var dark = saved !== 'light';
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       })();
     </script>

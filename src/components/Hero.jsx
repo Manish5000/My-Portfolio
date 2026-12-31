@@ -1,41 +1,33 @@
 import { profile } from '../data/portfolio'
-import JharokhaPortrait from './illustrations/JharokhaPortrait'
+
+const HEADLINE = ['Flutter apps that', 'reach past Flutter.']
 
 export default function Hero() {
   return (
-    <section id="home" className="bg-wall pt-[4.5rem] text-white">
-      <div className="shell grid gap-x-12 gap-y-12 pt-10 pb-12 md:grid-cols-12 md:pt-6 lg:min-h-[min(calc(100svh-4.5rem),52rem)]">
-        <div className="flex flex-col md:col-span-7 md:py-8 lg:col-span-8">
-          <h1 className="hero-line text-[clamp(3rem,8.3vw,8rem)] leading-[0.92]">
-            Flutter apps that reach past Flutter.
-          </h1>
+    <section id="home" className="relative z-10 flex min-h-svh flex-col">
+      <div className="shell flex flex-1 flex-col justify-between gap-10 pt-28 pb-6 md:pt-32 md:pb-10">
+        <h1 className="hero-title text-[clamp(2.6rem,7.2vw,7.5rem)] leading-[0.95] font-bold text-white in-data-[theme=light]:text-midnight">
+          {HEADLINE.map((line, i) => (
+            <span key={line} className="line-mask">
+              <span style={{ '--i': i }}>{line} </span>
+            </span>
+          ))}
+        </h1>
 
-          <div className="hero-line mt-8 max-w-[36rem] [animation-delay:90ms] md:mt-auto md:pt-12">
-            <p className="text-xl leading-normal md:text-[1.375rem]">
-              I’m Manish, a Flutter developer from Jodhpur with 4 years of experience. I take iOS and
-              Android apps from first screen to store release, and write the native code when an app needs the sensors,
-              health data or background location underneath.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <a href="#projects" className="btn bg-white text-midnight hover:bg-marigold">
-                See the work
-              </a>
-              <a href={`mailto:${profile.email}`} className="link">
-                Email me
-              </a>
-              <a href={profile.resume} target="_blank" rel="noreferrer" className="link">
-                Résumé (PDF)
-              </a>
-            </div>
-            <p className="mt-8 flex items-center gap-3 text-base">
-              <span aria-hidden="true" className="size-2.5 rounded-full bg-marigold" />
-              Open to select opportunities
-            </p>
+        <div className="hero-card max-w-[34rem] rounded-2xl bg-night p-6 text-white md:p-8">
+          <p className="text-lg leading-normal md:text-xl md:leading-normal">
+            I’m Manish Parihar, a Flutter developer with 4 years of experience. I take iOS and Android
+            apps from first screen to store release, including the native code underneath.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href="#projects" className="btn bg-marigold text-midnight hover:bg-white">See the work</a>
+            <a href={`mailto:${profile.email}`} className="link">Email me</a>
+            <a href={profile.resume} target="_blank" rel="noreferrer" className="link">Résumé</a>
           </div>
-        </div>
-
-        <div className="hero-line [animation-delay:160ms] md:col-span-5 md:self-end lg:col-span-4">
-          <JharokhaPortrait className="mx-auto max-w-[21rem] md:mr-0 md:max-w-none" />
+          <p className="mt-6 flex items-center gap-3 text-base">
+            <span aria-hidden="true" className="status-dot" />
+            Open to select opportunities
+          </p>
         </div>
       </div>
     </section>

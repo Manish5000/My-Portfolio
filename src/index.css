@@ -8,32 +8,28 @@
   font-display: swap;
 }
 
-/* Limewash, Jodhpur blue and marigold. Marigold is only ever a signal: status,
-   selection, or the thing in an illustration you should be looking at. */
+/* Dark is the default theme, light the alternative. Project panels keep
+   their own colours in both. */
 :root {
+  color-scheme: dark;
+  --paper: #0d1433;
+  --raised: #131c44;
+  --ink: #f1f4fc;
+  --muted: #b4c0e0;
+  --line: #33407a;
+  --accent: #ffb52e;
+  --night: #0b1029;
+}
+
+[data-theme='light'] {
   color-scheme: light;
-  --paper: #f3f5f6;
+  --paper: #fff8ec;
   --raised: #ffffff;
   --ink: #15203a;
   --muted: #55607a;
-  --line: #cfd6df;
-  --link: #2a549f;
-  --wall: #2a549f;
-  --wall-trim: #dfe8f6;
+  --line: #dcd9d2;
+  --accent: #c02f41;
   --night: #15203a;
-}
-
-[data-theme='dark'] {
-  color-scheme: dark;
-  --paper: #101728;
-  --raised: #1a2338;
-  --ink: #e8edf6;
-  --muted: #9dabc4;
-  --line: #2d3952;
-  --link: #9dbdf5;
-  --wall: #21437f;
-  --wall-trim: #c8d6ee;
-  --night: #0a0f1c;
 }
 
 @theme inline {
@@ -42,11 +38,9 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-link: var(--link);
-  --color-wall: var(--wall);
-  --color-trim: var(--wall-trim);
+  --color-accent: var(--accent);
   --color-night: var(--night);
-  --color-marigold: #f5b52e;
+  --color-marigold: #ffb52e;
   --color-midnight: #15203a;
 
   --font-sans: 'Anek Latin', system-ui, sans-serif;
@@ -55,12 +49,11 @@
 
 @layer base {
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
     background: var(--paper);
   }
 
   body {
-    background: var(--paper);
     color: var(--ink);
     font-size: 1.125rem;
     line-height: 1.55;
@@ -68,14 +61,13 @@
   }
 
   h1, h2, h3 {
-    font-weight: 600;
-    font-stretch: 112%;
-    letter-spacing: -0.025em;
+    font-weight: 650;
+    font-stretch: 116%;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
   p, li { text-wrap: pretty; }
-
   button { cursor: pointer; }
 
   :focus-visible {
@@ -83,7 +75,7 @@
     outline-offset: 4px;
   }
 
-  ::selection { background: #f5b52e; color: #15203a; }
+  ::selection { background: #ffb52e; color: #15203a; }
 
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
@@ -92,73 +84,155 @@
 
 @utility shell {
   width: 100%;
-  max-width: 84rem;
+  max-width: 90rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
 }
 
 @utility title-xl {
-  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
-  line-height: 1;
-}
-
-@utility title-lg {
-  font-size: clamp(2rem, 3.4vw, 3rem);
-  line-height: 1.05;
+  font-size: clamp(2.6rem, 6.4vw, 6.25rem);
+  line-height: 0.96;
 }
 
 /* Underline that redraws from the left on hover. */
 @utility link {
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
   padding-bottom: 0.1em;
-  transition: background-size 0.35s var(--ease-out);
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     &:hover { animation: underline-redraw 0.5s var(--ease-out); }
   }
 }
-
-@keyframes underline-redraw {
-  from { background-size: 0 1px; }
-  to { background-size: 100% 1px; }
-}
+@keyframes underline-redraw { from { background-size: 0 1px; } }
 
 @utility btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
-  padding: 0.25rem 1.4rem 0;
-  border-radius: 4px;
-  font-weight: 550;
-  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s;
+  min-height: 3.25rem;
+  padding: 0.2rem 1.6rem 0;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.2s var(--ease-out);
 
-  &:active { transform: translateY(1px); }
+  &:active { transform: scale(0.96); }
 }
 
-/* --- Reveal ------------------------------------------------------------- */
+/* --- Hero --------------------------------------------------------------- */
 
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.6s var(--ease-out), transform 0.7s var(--ease-out);
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.line-mask > span { display: block; }
+
+.status-dot {
+  position: relative;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #4fe0a0;
+}
+
+/* --- Project panels ----------------------------------------------------- */
+
+.panel { position: relative; }
+
+.panel-inner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  padding-block: 5.5rem;
+}
+
+.phone {
+  position: relative;
+  flex: none;
+  width: 17.5em;
+  height: 36em;
+  font-size: 1rem;
+  line-height: 1.45;
+  padding: 0.55em;
+  border-radius: 2.9em;
+  background: #0a0d18;
+  box-shadow:
+    inset 0 0 0 0.12em #4a5270,
+    0 1.6em 3em -0.8em rgb(5 8 24 / 0.55);
+}
+.phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2.4em;
+}
+.phone-island {
+  position: absolute;
+  top: 1.3em;
+  left: 50%;
+  width: 5em;
+  height: 1.45em;
+  margin-left: -2.5em;
+  border-radius: 1em;
+  background: #0a0d18;
+}
+.phone-pair { font-size: clamp(0.56rem, 2.75vw, 0.95rem); }
+.phone-behind { margin: 3em 0 -3em -1.6em; z-index: 1; }
+
+@media (min-width: 64rem) {
+  .phone { font-size: clamp(0.8rem, calc((100svh - 10rem) / 37), 1.15rem); }
+  .phone-pair { font-size: clamp(0.72rem, min(calc((100svh - 13rem) / 39), 1.15vw), 1rem); }
+}
+
+/* Panels pin and stack only where one is sure to fit on screen. */
+@media (min-width: 64rem) and (min-height: 47rem) {
+  .panel { position: sticky; top: 0; }
+  .panel-inner {
+    height: 100svh;
+    padding-block: 5rem 1.5rem;
+    border-radius: 2.5rem 2.5rem 0 0;
+    transform: scale(calc(1 - var(--covered, 0) * 0.07));
+    transform-origin: 50% 0;
   }
-  .reveal.is-visible { opacity: 1; transform: none; }
-}
-
-/* --- Hero window -------------------------------------------------------- */
-
-.niche-shade { transition: transform 1.2s var(--ease-out); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-line { animation: hero-in 0.7s var(--ease-out) both; }
-  @keyframes hero-in {
-    from { opacity: 0; transform: translateY(20px); }
+  .panel-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #050817;
+    opacity: calc(var(--covered, 0) * 0.55);
+    pointer-events: none;
   }
 }
 
-/* --- Riders: timeline scrubber ------------------------------------------ */
+/* Riders */
+.crash-screen {
+  position: absolute;
+  inset: 0;
+  background: #d42a3a;
+  clip-path: circle(0 at 42% 55%);
+  transition: clip-path 0.55s var(--ease-out);
+}
+.crash-screen.is-on { clip-path: circle(120% at 42% 55%); }
+.alarm-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 0.25em solid #fff;
+  opacity: 0;
+}
+.alert-row {
+  padding: 0.75em 1em;
+  border-radius: 0.9em;
+  background: #fff;
+  color: #15203a;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(1em) scale(0.96);
+  transition: opacity 0.3s, transform 0.45s var(--ease-out);
+}
+.alert-row.is-on { opacity: 1; transform: none; }
 
 .scrubber {
   appearance: none;
@@ -186,49 +260,76 @@
   border-radius: 0;
   background: linear-gradient(#fff, #fff) center / 2px 100% no-repeat;
 }
-.scrubber:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
 
-/* --- Carava: route ------------------------------------------------------- */
+/* Carava */
+.route-car { offset-distance: 55%; offset-rotate: auto; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ride-route { stroke-dasharray: 1; animation: draw-route 0.9s var(--ease-out); }
-  @keyframes draw-route { from { stroke-dashoffset: 1; } }
+/* Juyo */
+.ring { stroke-dasharray: var(--value) 1; }
+.day-bar { transform-origin: bottom; }
+
+/* --- Experience --------------------------------------------------------- */
+
+.timeline { position: relative; }
+.timeline::before,
+.timeline::after {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0;
+  left: 0.5rem;
+  width: 3px;
+  background: var(--line);
+}
+.timeline::after {
+  background: var(--accent);
+  transform: scaleY(var(--progress, 0));
+  transform-origin: top;
+}
+.timeline-dot {
+  position: absolute;
+  z-index: 1;
+  top: 0.3rem;
+  left: calc(0.5rem + 1.5px - 0.6rem);
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0.4rem var(--paper);
 }
 
-/* --- Shark Bets: feed --------------------------------------------------- */
+/* --- About -------------------------------------------------------------- */
 
-.reel-fin { animation: swim var(--reel) linear infinite; }
-.reel-wave { animation: drift calc(var(--reel) / 2) linear infinite; }
-.reel-progress { transform-origin: left; animation: play var(--reel) linear infinite; }
-.reel-fin, .reel-wave, .reel-progress { animation-delay: var(--offset); }
-[data-playing='false'] :is(.reel-fin, .reel-wave, .reel-progress) { animation-play-state: paused; }
+/* Each word brightens as --read passes its index. */
+.statement span { opacity: clamp(0.22, calc(var(--read, 99) - var(--i)), 1); }
 
-@keyframes swim {
-  0% { transform: translate(-70px, 6px) rotate(-3deg); }
-  25% { transform: translate(5px, -4px) rotate(3deg); }
-  50% { transform: translate(80px, 6px) rotate(-3deg); }
-  75% { transform: translate(155px, -4px) rotate(3deg); }
-  100% { transform: translate(230px, 6px) rotate(-3deg); }
+.skill-row {
+  position: relative;
+  display: grid;
+  gap: 0.35rem 3rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--line);
+  isolation: isolate;
+  transition: color 0.3s, padding 0.45s var(--ease-out);
 }
-@keyframes drift { to { transform: translateX(-80px); } }
-@keyframes play { from { transform: scaleX(0); } }
-
-/* --- Juyo: day chart, Animal Log: detection ------------------------------ */
-
-@media (prefers-reduced-motion: no-preference) {
-  .day-bar {
+.skill-where { color: var(--muted); transition: color 0.3s; }
+@media (min-width: 48rem) {
+  .skill-row { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: baseline; }
+}
+@media (hover: hover) {
+  .skill-row::before {
+    content: '';
+    position: absolute;
+    inset: -1px 0;
+    z-index: -1;
+    background: #ffb52e;
+    transform: scaleY(0);
     transform-origin: bottom;
-    transition: transform 0.7s var(--ease-out);
-    transition-delay: calc(var(--i) * 18ms + 150ms);
+    transition: transform 0.4s var(--ease-out);
   }
-  .reveal:not(.is-visible) .day-bar { transform: scaleY(0); }
-
-  .detect-frame {
-    transform-origin: center;
-    transform-box: fill-box;
-    transition: transform 0.7s var(--ease-out) 0.35s;
-  }
-  .reveal:not(.is-visible) .detect-frame { transform: scale(1.3); }
+  .skill-row:hover { color: #15203a; padding-inline: 1.5rem; }
+  .skill-row:hover .skill-where { color: #15203a; }
+  .skill-row:hover::before { transform: none; }
 }
 
 /* --- Forms -------------------------------------------------------------- */
@@ -244,4 +345,116 @@
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .field:hover { border-color: #fff; }
-.field:focus { outline: none; border-color: #f5b52e; box-shadow: 0 1px 0 #f5b52e; }
+.field:focus { outline: none; border-color: #ffb52e; box-shadow: 0 1px 0 #ffb52e; }
+
+/* --- Motion --------------------------------------------------------------
+   Everything that moves lives here, so reduced motion gets a finished, still
+   page. Looping animations only run while their panel is on screen. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .line-mask > span { animation: line-up 1s var(--ease-out) calc(var(--i) * 110ms + 150ms) both; }
+  .hero-card { animation: card-up 0.9s var(--ease-out) 0.55s both; }
+  .status-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: ping 2.4s ease-out infinite;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  .panel:not(.is-visible) * { animation-play-state: paused !important; }
+  .panel-text > * { transition: opacity 0.7s var(--ease-out), transform 0.8s var(--ease-out); }
+  .panel-text > :nth-child(2) { transition-delay: 70ms; }
+  .panel-text > :nth-child(3) { transition-delay: 130ms; }
+  .panel-text > :nth-child(n + 4) { transition-delay: 190ms; }
+  .panel:not(.is-visible) .panel-text > * { opacity: 0; transform: translateY(36px); }
+
+  .panel-phones { perspective: 1400px; }
+  .phone { transition: transform 1.1s var(--ease-out); }
+  .phone-tilt-left { transform: rotateY(-9deg) rotateX(3deg) rotate(2deg); }
+  .phone-tilt-right { transform: rotateY(9deg) rotateX(3deg) rotate(-2deg); }
+  .phone-behind { transition-delay: 90ms; }
+  .panel:not(.is-visible) .phone-tilt-left { transform: translateY(9em) rotateY(-42deg) rotate(9deg); }
+  .panel:not(.is-visible) .phone-tilt-right { transform: translateY(9em) rotateY(42deg) rotate(-9deg); }
+  @media (hover: hover) {
+    .phone:hover { transform: none; transition-duration: 0.6s; }
+  }
+
+  .road-dash { animation: road 1.1s linear infinite; }
+  .rider-dot { animation: ride 2.4s ease-in-out calc(var(--i) * -0.7s) infinite alternate; }
+  .is-on .alarm-ring { animation: alarm 1.4s ease-out infinite; }
+
+  .route-line { stroke-dasharray: 1; animation: draw 1s var(--ease-out); }
+  .route-car { animation: drive 7s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+  .toast { animation: toast 0.6s var(--ease-out); }
+  .call-screen { animation: call 0.5s var(--ease-out); }
+
+  .wave { animation: wave 7s linear infinite; }
+  .wave-back { animation: wave 11s linear infinite reverse; }
+  .shark-swim { animation: swim 17s linear infinite; }
+  .clip-fin { animation: swim-clip 5s ease-in-out calc(var(--i) * -1.4s) infinite alternate; }
+  .feed { animation: feed 12s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+  .clip-progress { transform-origin: left; animation: progress 4s linear infinite; }
+  [data-playing='false'] :is(.wave, .shark-swim, .clip-fin, .feed, .clip-progress) { animation-play-state: paused !important; }
+
+  .ring { transition: stroke-dasharray 1.4s var(--ease-out) calc(var(--i) * 130ms + 350ms); }
+  .panel:not(.is-visible) .ring { stroke-dasharray: 0 1; }
+  .day-bar { transition: transform 0.7s var(--ease-out) calc(var(--i) * 25ms + 500ms); }
+  .panel:not(.is-visible) .day-bar { transform: scaleY(0); }
+  .heartbeat { stroke-dasharray: 1 1; animation: heartbeat 3.2s linear infinite; }
+
+  .leaf { animation: sway 5s ease-in-out calc(var(--i) * -1.3s) infinite alternate; }
+  .scan-line { animation: scan 5s ease-in-out infinite; }
+  .detect-frame { transform-box: fill-box; transform-origin: center; animation: detect 5s var(--ease-out) infinite; }
+  .detect-card { animation: detect-card 5s var(--ease-out) infinite; }
+  .fox-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
+
+  .window-trim { stroke-dasharray: 1; transition: stroke-dashoffset 1.8s var(--ease-out) 0.2s; }
+  .reveal:not(.is-visible) .window-trim { stroke-dashoffset: 1; }
+  .window-photo { transform-origin: 200px 300px; transition: transform 1.6s var(--ease-out); }
+  .reveal:not(.is-visible) .window-photo { transform: scale(1.18); }
+}
+
+@keyframes line-up { from { transform: translateY(110%); } }
+@keyframes card-up { from { opacity: 0; transform: translateY(48px); } }
+@keyframes ping { 70%, 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes road { to { stroke-dashoffset: -110; } }
+.phone .road-dash { animation-name: road-small; }
+@keyframes road-small { to { stroke-dashoffset: -52; } }
+@keyframes ride { to { transform: translate(4px, -9px); } }
+@keyframes alarm { from { transform: scale(0.65); opacity: 0.9; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes drive { from { offset-distance: 0%; } 88%, to { offset-distance: 100%; } }
+@keyframes toast { from { opacity: 0; transform: translateY(2.5em) scale(0.94); } }
+@keyframes call { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes wave { to { transform: translateX(-240px); } }
+@keyframes swim {
+  from { transform: translateX(-300px); }
+  25% { transform: translate(200px, -14px) rotate(1deg); }
+  50% { transform: translate(700px, 10px) rotate(-1deg); }
+  75% { transform: translate(1200px, -14px) rotate(1deg); }
+  to { transform: translateX(1700px); }
+}
+@keyframes swim-clip { from { transform: translateX(10px); } to { transform: translateX(140px); } }
+@keyframes feed {
+  0%, 28% { transform: none; }
+  33.3%, 61% { transform: translateY(-100%); }
+  66.6%, 95% { transform: translateY(-200%); }
+  100% { transform: translateY(-300%); }
+}
+@keyframes progress { from { transform: scaleX(0); } }
+@keyframes heartbeat { from { stroke-dashoffset: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } }
+@keyframes scan { 0% { transform: translateY(0); } 18% { transform: translateY(270px); } 36% { transform: none; opacity: 1; } 42%, 100% { opacity: 0; } }
+@keyframes detect { 0%, 32% { transform: scale(1.35); opacity: 0.35; } 46%, 94% { transform: none; opacity: 1; } 100% { transform: scale(1.35); opacity: 0.35; } }
+@keyframes detect-card { 0%, 42% { opacity: 0; transform: translateY(2em); } 54%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(2em); } }
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }

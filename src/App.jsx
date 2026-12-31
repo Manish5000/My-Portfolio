@@ -4,9 +4,13 @@ import Experience from './components/Experience'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
-import Projects from './components/Projects'
+import WorkspaceBackdrop from './components/WorkspaceBackdrop'
+import Projects from './components/projects'
+import { useTheme } from './hooks/useTheme'
 
 export default function App() {
+  const [theme, toggleTheme] = useTheme()
+
   return (
     <>
       <a
@@ -15,7 +19,8 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Header />
+      <WorkspaceBackdrop theme={theme} />
+      <Header theme={theme} onToggleTheme={toggleTheme} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Projects />

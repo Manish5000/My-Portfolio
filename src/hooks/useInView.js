@@ -1,22 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 
-/** Becomes true the first time the element scrolls into view, then stays true. */
-export function useInView(rootMargin = '0px 0px -12% 0px') {
+/** Whether the element is on screen. With `once`, stays true after the first time. */
+export function useInView({ once = true, rootMargin = '0px 0px -12% 0px' } = {}) {
   const ref = useRef(null)
   const [inView, setInView] = useState(false)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return
-        setInView(true)
-        observer.disconnect()
+        setInView(entry.isIntersecting)
+        if (entry.isIntersecting && once) observer.disconnect()
       },
       { rootMargin },
     )
     observer.observe(ref.current)
     return () => observer.disconnect()
-  }, [rootMargin])
+  }, [once, rootMargin])
 
   return [ref, inView]
 }

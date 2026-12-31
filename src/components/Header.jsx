@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { navigation, profile } from '../data/portfolio'
 import { useActiveSection } from '../hooks/useActiveSection'
-import { useTheme } from '../hooks/useTheme'
 
 const sectionIds = navigation.map(({ id }) => id)
 
@@ -11,6 +10,7 @@ function ThemeToggle({ theme, onToggle }) {
       type="button"
       onClick={onToggle}
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+      title={theme === 'dark' ? 'Bring up the sun' : 'Bring on the night'}
       className="grid size-11 place-items-center md:-mr-3"
     >
       <svg
@@ -27,8 +27,7 @@ function ThemeToggle({ theme, onToggle }) {
   )
 }
 
-export default function Header() {
-  const [theme, toggleTheme] = useTheme()
+export default function Header({ theme, onToggleTheme }) {
   const active = useActiveSection(sectionIds)
   const [overHero, setOverHero] = useState(true)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -62,7 +61,7 @@ export default function Header() {
   }, [menuOpen])
 
   const surface = overHero
-    ? 'bg-wall text-white border-transparent'
+    ? `border-transparent text-white in-data-[theme=light]:text-midnight ${menuOpen ? 'bg-night in-data-[theme=light]:bg-paper' : ''}`
     : 'bg-paper text-ink border-line'
 
   return (
@@ -92,7 +91,7 @@ export default function Header() {
             ))}
           </nav>
 
-          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
 
           <button
             ref={menuButton}

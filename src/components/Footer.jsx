@@ -8,9 +8,9 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="bg-wall text-white">
+    <footer className="relative z-10 bg-night text-white">
       <div className="shell">
-        <div className="flex flex-col justify-between gap-6 border-t border-white/30 py-8 sm:flex-row">
+        <div className="flex flex-col justify-between gap-6 py-8 sm:flex-row">
           <p>© {new Date().getFullYear()} {profile.name}</p>
           <ul className="flex flex-wrap gap-x-7 gap-y-3">
             {links.map(({ label, href }) => (

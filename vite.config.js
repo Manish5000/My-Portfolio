@@ -12,7 +12,7 @@ function absoluteSocialTags() {
     transformIndexHtml() {
       if (!site) return []
       const url = new URL('/', site).href
-      const image = new URL('/og.png', site).href
+      const image = new URL('/og.jpg', site).href
       return [
         { tag: 'link', attrs: { rel: 'canonical', href: url }, injectTo: 'head' },
         { tag: 'meta', attrs: { property: 'og:url', content: url }, injectTo: 'head' },

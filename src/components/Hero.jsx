@@ -14,20 +14,36 @@ export default function Hero() {
           ))}
         </h1>
 
-        <div className="hero-card max-w-[34rem] rounded-2xl bg-night p-6 text-white md:p-8">
-          <p className="text-lg leading-normal md:text-xl md:leading-normal">
-            I’m Manish Parihar, a Flutter developer with 4 years of experience. I take iOS and Android
-            apps from first screen to store release, including the native code underneath.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href="#projects" className="btn bg-marigold text-midnight hover:bg-white">See the work</a>
-            <a href={`mailto:${profile.email}`} className="link">Email me</a>
-            <a href={profile.resume} target="_blank" rel="noreferrer" className="link">Résumé</a>
+        <div className="hero-card max-w-[34rem]">
+          <div className="p-5 sm:p-6 md:p-8">
+            <p className="text-xl leading-snug font-semibold tracking-tight text-balance md:text-[1.625rem]">
+              I’m Manish Parihar, a Flutter developer with 4&nbsp;years of experience.
+            </p>
+            <p className="mt-2 text-base leading-normal text-muted sm:mt-3 sm:text-lg">
+              I take iOS and Android apps from first screen to store release, including the native code
+              underneath.
+            </p>
+            <div className="hero-actions mt-5 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
+              <a href="#projects" className="btn gap-2.5 bg-marigold text-midnight hover:bg-white in-data-[theme=light]:hover:bg-midnight in-data-[theme=light]:hover:text-white">
+                See the work
+                <svg viewBox="0 0 12 12" className="-mt-1 hidden size-[0.75em] sm:block" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M6 1v10M1.8 6.8 6 11l4.2-4.2" />
+                </svg>
+              </a>
+              <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-outline">Resume</a>
+              <a href={`mailto:${profile.email}`} className="btn btn-outline">Email me</a>
+            </div>
           </div>
-          <p className="mt-6 flex items-center gap-3 text-base">
-            <span aria-hidden="true" className="status-dot" />
-            Open to select opportunities
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-(--card-line) px-5 py-3 text-base sm:px-6 sm:py-4 md:px-8">
+            <p className="flex items-center gap-3">
+              <span aria-hidden="true" className="status-dot" />
+              Open to select opportunities
+            </p>
+            <p className="hidden gap-5 sm:flex">
+              <a href={profile.github} target="_blank" rel="noreferrer" className="link">GitHub</a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="link">LinkedIn</a>
+            </p>
+          </div>
         </div>
       </div>
     </section>

@@ -128,7 +128,7 @@ export default function Header({ theme, onToggleTheme }) {
             ))}
             <li className="border-t border-current/20 py-5">
               <a href={profile.resume} target="_blank" rel="noreferrer" className="link">
-                Résumé (PDF)
+                Resume (PDF)
               </a>
             </li>
           </ul>

@@ -3,7 +3,7 @@ import { profile } from '../data/portfolio'
 const links = [
   { label: 'LinkedIn', href: profile.linkedin },
   { label: 'GitHub', href: profile.github },
-  { label: 'Résumé', href: profile.resume },
+  { label: 'Resume', href: profile.resume },
 ]
 
 export default function Footer() {

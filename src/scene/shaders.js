@@ -14,6 +14,8 @@ export const backdropFragment = /* glsl */ `
   uniform vec3 uBottom;
   uniform vec3 uGlowA;
   uniform vec3 uGlowB;
+  uniform vec3 uGlowC;
+  uniform float uTime;
   uniform vec2 uFocus;
   uniform float uAspect;
   uniform float uGlowPower;
@@ -27,37 +29,18 @@ export const backdropFragment = /* glsl */ `
 
   void main() {
     vec3 color = mix(uBottom, uTop, smoothstep(0.0, 0.85, vUv.y));
-    vec2 stretch = vec2(uAspect, 1.0);
-    float a = length((vUv - uFocus) * stretch);
-    float b = length((vUv - uFocus - vec2(-0.32, -0.3)) * stretch);
-    color = mix(color, uGlowA, exp(-a * a * 5.0) * uGlowPower);
-    color = mix(color, uGlowB, exp(-b * b * 4.0) * uGlowPower * 0.7);
+    vec2 p = (vUv - uFocus) * vec2(uAspect, 1.0);
+    // Bend the space a little, so the glows drift like light through haze.
+    float t = uTime * 0.12;
+    p += 0.09 * vec2(sin(p.y * 3.1 + t * 1.7), cos(p.x * 2.3 - t * 1.3));
+    p += 0.05 * vec2(sin(p.y * 5.7 - t * 2.1), cos(p.x * 4.9 + t));
+    vec2 b = p - vec2(-0.62 + 0.06 * sin(t), -0.4);
+    vec2 c = p - vec2(0.3, 0.52 + 0.05 * cos(t * 1.4));
+    color = mix(color, uGlowB, exp(-dot(b, b) * 3.4) * uGlowPower * 0.75);
+    color = mix(color, uGlowC, exp(-dot(c, c) * 5.0) * uGlowPower * 0.45);
+    color = mix(color, uGlowA, exp(-dot(p, p) * 5.0) * uGlowPower);
     color += (hash(gl_FragCoord.xy) - 0.5) / 255.0; // dither, so the gradient never bands
     gl_FragColor = vec4(color, 1.0);
-    #include <colorspace_fragment>
-  }
-`
-
-export const floorVertex = /* glsl */ `
-  varying vec3 vWorld;
-  void main() {
-    vec4 world = modelMatrix * vec4(position, 1.0);
-    vWorld = world.xyz;
-    gl_Position = projectionMatrix * viewMatrix * world;
-  }
-`
-
-export const floorFragment = /* glsl */ `
-  uniform vec3 uDot;
-  uniform float uDotPower;
-  varying vec3 vWorld;
-  void main() {
-    vec2 p = vWorld.xz / 0.9;
-    float d = length(fract(p) - 0.5);
-    float aa = max(fwidth(p.x), fwidth(p.y));
-    float spot = 1.0 - smoothstep(0.045, 0.045 + aa, d);
-    float fade = smoothstep(-26.0, -4.0, vWorld.z);
-    gl_FragColor = vec4(uDot, spot * fade * uDotPower);
     #include <colorspace_fragment>
   }
 `
@@ -70,7 +53,7 @@ export const pieceVertex = /* glsl */ `
   attribute vec3 aDark;
   attribute vec3 aLight;
   attribute vec2 aTiming;
-  attribute vec3 aStyle; // x: corner radius, y: 1.0 when typed, z: 1.0 for the map
+  attribute vec3 aStyle; // x: corner radius, y: 1.0 when typed, z: fill, see FILLS
   uniform float uBuild;
   uniform float uNight;
   varying vec2 vPoint;
@@ -117,8 +100,7 @@ export const pieceFragment = /* glsl */ `
     return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0));
   }
   float fill(float d) {
-    float aa = fwidth(d);
-    return 1.0 - smoothstep(-aa, aa, d);
+    return clamp(0.5 - d / fwidth(d), 0.0, 1.0); // an edge one pixel wide
   }
 
   void main() {
@@ -127,7 +109,18 @@ export const pieceFragment = /* glsl */ `
     float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
     vec3 color = vColor;
 
-    if (vStyle.z > 0.5) {
+    float alpha = fill(d);
+    vec2 at = vPoint / vHalf; // -1 to 1 across the piece
+
+    if (vStyle.z > 3.5) {
+      color *= 1.0 + 0.22 * (at.y - at.x) * 0.5;
+    } else if (vStyle.z > 2.5) {
+      // Light catching the glass: a soft diagonal band.
+      float band = at.x * 0.45 + at.y;
+      alpha *= smoothstep(0.1, 1.3, band) * 0.09 + smoothstep(0.34, 0.35, band) * 0.025;
+    } else if (vStyle.z > 1.5) {
+      alpha *= smoothstep(-1.0, 1.0, at.x) * 0.6;
+    } else if (vStyle.z > 0.5) {
       vec2 p = vPoint;
       vec3 road = mix(vec3(1.0), vec3(0.10, 0.19, 0.42), uNight);
       float roads = min(segment(p, vec2(-1.6, -0.34), vec2(1.6, 0.1)), segment(p, vec2(-0.55, -1.0), vec2(-0.25, 1.0)));
@@ -145,34 +138,7 @@ export const pieceFragment = /* glsl */ `
       color = mix(color, vec3(1.0), fill(length(p - e) - 0.035));
     }
 
-    gl_FragColor = vec4(color, fill(d) * vAlpha);
-    #include <colorspace_fragment>
-  }
-`
-
-// A connection: a thin line with pulses of light running along it.
-export const linkVertex = /* glsl */ `
-  varying float vAlong;
-  void main() {
-    vAlong = uv.x;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`
-
-export const linkFragment = /* glsl */ `
-  uniform vec3 uColor;
-  uniform float uTime;
-  uniform float uNight;
-  uniform float uPhase;
-  uniform float uDirection;
-  uniform float uOn;
-  varying float vAlong;
-  void main() {
-    float along = uDirection > 0.0 ? vAlong : 1.0 - vAlong;
-    float gap = along - (fract(uTime * 0.28 + uPhase) * 1.5 - 0.2);
-    float pulse = gap > 0.0 ? exp(-gap * 60.0) : exp(gap * 9.0);
-    vec3 bright = mix(uColor, mix(uColor, vec3(1.0), 0.7), pulse * uNight);
-    gl_FragColor = vec4(bright, mix(0.12, 0.4 + pulse * 0.6, uOn));
+    gl_FragColor = vec4(color, alpha * vAlpha);
     #include <colorspace_fragment>
   }
 `

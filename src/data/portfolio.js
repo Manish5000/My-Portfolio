@@ -1,6 +1,5 @@
 // All site copy that describes Manish's work lives here. Claims come from
-// public/resume.pdf, so update the two together. Juggling Club is the exception:
-// it isn't in the résumé yet, and its copy comes from the app's own code.
+// public/resume.pdf, so update the two together.
 
 export const profile = {
   name: 'Manish Parihar',
@@ -90,16 +89,13 @@ export const projects = {
   },
 }
 
+// Oldest first: the timeline's line fills downwards, so it reads as time passing.
 export const experience = [
   {
-    period: 'Feb 2024 to now',
-    role: 'Flutter Developer',
-    place: 'JPLoft Solutions',
-    points: [
-      'Deliver projects for US-based clients independently, from development through release on Google Play and the App Store.',
-      'Build the real-time side of apps: sockets, Firebase push notifications, Google Maps and background location tracking.',
-      'Write native iOS and Android integrations over Flutter Method Channels, and add subscriptions and payment gateways.',
-    ],
+    period: '2018 to 2022',
+    role: 'B.Tech, Computer Science',
+    place: 'Jodhpur Institute of Engineering and Technology',
+    points: [],
   },
   {
     period: 'Nov 2022 to Feb 2024',
@@ -112,16 +108,20 @@ export const experience = [
     ],
   },
   {
-    period: '2018 to 2022',
-    role: 'B.Tech, Computer Science',
-    place: 'JIET',
-    points: [],
+    period: 'Feb 2024 to now',
+    role: 'Flutter Developer',
+    place: 'JPLoft Solutions',
+    points: [
+      'Deliver projects for US-based clients independently, from development through release on Google Play and the App Store.',
+      'Build the real-time side of apps: sockets, Firebase push notifications, Google Maps and background location tracking.',
+      'Write native iOS and Android integrations over Flutter Method Channels, and add subscriptions and payment gateways.',
+    ],
   },
 ]
 
 export const toolkit = [
   { area: 'Building apps', tools: 'Flutter, Dart, Provider, GetX, MVC', where: 'Everything here' },
-  { area: 'Device and native', tools: 'Method Channels, Kotlin, Swift, Apple Health, motion sensors', where: 'Juyo, Riders To The Rescue' },
+  { area: 'Device and native', tools: 'Method Channels, Kotlin, Swift, CameraX, AVFoundation, Apple Health, motion sensors', where: 'Juggling Club, Juyo, Riders To The Rescue' },
   { area: 'Real time', tools: 'Socket.IO, Firebase push notifications, Agora video, Google Maps, background location', where: 'Carava, Tutor Bits' },
   { area: 'Data and APIs', tools: 'REST, Dio, HTTP, Drift (SQLite), Postman', where: 'Tutor Bits, APPNWEB' },
   { area: 'Identity and payments', tools: 'AWS Cognito, Google and Apple sign-in, DigiLocker KYC, Razorpay, Cashfree, subscriptions', where: 'Carava, Juyo, Shark Bets' },

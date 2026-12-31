@@ -142,6 +142,29 @@
 }
 .line-mask > span { display: block; }
 
+/* Solid where the scene passes behind it, see-through where there is room. */
+.hero-card {
+  --card-line: color-mix(in srgb, var(--ink) 16%, transparent);
+  border: 1px solid var(--card-line);
+  border-radius: 1.5rem;
+  background: var(--card);
+  --card: var(--raised);
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(5 8 24 / 0.45);
+  color: var(--ink);
+}
+[data-theme='dark'] .hero-card { --card: var(--night); }
+@media (min-width: 80rem) and (min-aspect-ratio: 3/2) {
+  .hero-card { background: color-mix(in srgb, var(--card) 82%, transparent); }
+}
+@media (max-width: 40rem) {
+  .hero-actions .btn { flex: 1 0 auto; min-height: 3rem; padding-inline: 0.9rem; font-size: 1rem; }
+}
+
+.btn-outline { border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); }
+@media (hover: hover) {
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+}
+
 .status-dot {
   position: relative;
   width: 0.65rem;
@@ -149,6 +172,7 @@
   border-radius: 50%;
   background: #4fe0a0;
 }
+[data-theme='light'] .status-dot { background: #14a06a; }
 
 /* --- Project panels ----------------------------------------------------- */
 
